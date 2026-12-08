@@ -1,14 +1,15 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-  <link rel="stylesheet" href="style.css">
-    <title>Pretty Movie</title>
+    <link rel="stylesheet" href="style.css">
+    <title>Pretty Sayuran</title>
 </head>
 <body>
 
 <div class="container">
-    <h1>🎬 PRETTY MOVIE</h1>
-    <p>Temukan Film Favoritmu!</p>
+    <h1>🥬 PRETTY SAYURAN</h1>
+    <p>Belanja Sayuran Segar dan Berkualitas!</p>
 
     <div id="loginBox">
         <h2>Login Member</h2>
@@ -26,41 +27,68 @@
     </div>
 
     <div id="home" style="display:none">
+
         <h2 id="welcome"></h2>
 
         <button onclick="logout()">Logout</button>
 
-        <h2>🍿 Film Terbaru</h2>
+        <h2>🥕 Sayuran Tersedia</h2>
 
-        <div class="film">
-            <h3>Avengers: Endgame</h3>
-            <p>Genre: Action, Adventure</p>
-            <p>Petualangan para pahlawan menyelamatkan dunia.</p>
-            <button onclick="favorit('Avengers: Endgame')">
-            ♡ Favorit</button>
+        <div class="sayur">
+            <h3>🥬 Bayam</h3>
+            <p>Harga: Rp5.000 / ikat</p>
+            <p>Bayam segar dan kaya vitamin.</p>
+            <button onclick="beli('Bayam', 5000)">
+            + Beli</button>
         </div>
 
-        <div class="film">
-            <h3>Frozen II</h3>
-            <p>Genre: Animation, Fantasy</p>
-            <p>Kisah petualangan Elsa dan Anna.</p>
-            <button onclick="favorit('Frozen II')">
-            ♡ Favorit</button>
+        <div class="sayur">
+            <h3>🥕 Wortel</h3>
+            <p>Harga: Rp8.000 / kg</p>
+            <p>Wortel segar dan baik untuk kesehatan.</p>
+            <button onclick="beli('Wortel', 8000)">
+            + Beli</button>
         </div>
 
-        <div class="film">
-            <h3>Inside Out 2</h3>
-            <p>Genre: Animation, Comedy</p>
-            <p>Kisah berbagai emosi dalam diri remaja.</p>
-            <button onclick="favorit('Inside Out 2')">
-            ♡ Favorit</button>
+        <div class="sayur">
+            <h3>🥦 Brokoli</h3>
+            <p>Harga: Rp12.000 / kg</p>
+            <p>Brokoli segar dan bergizi.</p>
+            <button onclick="beli('Brokoli', 12000)">
+            + Beli</button>
         </div>
 
-        <h3>❤️ Film Favorit Saya</h3>
-        <p id="daftarFavorit"></p>
+        <div class="sayur">
+            <h3>🍅 Tomat</h3>
+            <p>Harga: Rp7.000 / kg</p>
+            <p>Tomat merah segar untuk masakan.</p>
+            <button onclick="beli('Tomat', 7000)">
+            + Beli</button>
+        </div>
+
+        <div class="sayur">
+            <h3>🥒 Timun</h3>
+            <p>Harga: Rp6.000 / kg</p>
+            <p>Timun segar dan cocok untuk lalapan.</p>
+            <button onclick="beli('Timun', 6000)">
+            + Beli</button>
+        </div>
+
+        <h2>🛒 Keranjang Belanja</h2>
+
+        <p id="keranjang"></p>
+
+        <h3 id="total">Total Belanja: Rp0</h3>
+
+        <button onclick="checkout()">
+        💗 Pesan Sekarang</button>
+
+        <p id="hasil"></p>
+
     </div>
 </div>
-  <script src="script.js"></script>
+
+<script src="script.js"></script>
 
 </body>
 </html>
