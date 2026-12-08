@@ -1,17 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="style.css">
+    <title>Pretty Movie</title>
+</head>
+<body>
 
 <div class="container">
-  <h2>🌸 Pretty Login</h2>
-  <p>Selamat Datang!</p>
+    <h1>🎬 PRETTY MOVIE</h1>
+    <p>Temukan Film Favoritmu!</p>
 
-  <input type="text" id="username"
-  placeholder="Masukkan Username">
+    <div id="loginBox">
+        <h2>Login Member</h2>
 
-  <input type="password" id="password"
-  placeholder="Masukkan Password">
+        <input type="text" id="username"
+        placeholder="Username">
 
-  <button onclick="register()">Daftar</button>
-  <button onclick="login()">Login</button>
-  <button onclick="logout()">Logout</button>
+        <input type="password" id="password"
+        placeholder="Password">
 
-  <h3 id="hasil">Silakan Login</h3>
+        <button onclick="daftar()">Daftar</button>
+        <button onclick="login()">Login</button>
+
+        <p id="pesan"></p>
+    </div>
+
+    <div id="home" style="display:none">
+        <h2 id="welcome"></h2>
+
+        <button onclick="logout()">Logout</button>
+
+        <h2>🍿 Film Terbaru</h2>
+
+        <div class="film">
+            <h3>Avengers: Endgame</h3>
+            <p>Genre: Action, Adventure</p>
+            <p>Petualangan para pahlawan menyelamatkan dunia.</p>
+            <button onclick="favorit('Avengers: Endgame')">
+            ♡ Favorit</button>
+        </div>
+
+        <div class="film">
+            <h3>Frozen II</h3>
+            <p>Genre: Animation, Fantasy</p>
+            <p>Kisah petualangan Elsa dan Anna.</p>
+            <button onclick="favorit('Frozen II')">
+            ♡ Favorit</button>
+        </div>
+
+        <div class="film">
+            <h3>Inside Out 2</h3>
+            <p>Genre: Animation, Comedy</p>
+            <p>Kisah berbagai emosi dalam diri remaja.</p>
+            <button onclick="favorit('Inside Out 2')">
+            ♡ Favorit</button>
+        </div>
+
+        <h3>❤️ Film Favorit Saya</h3>
+        <p id="daftarFavorit"></p>
+    </div>
 </div>
+  <script src="script.js"></script>
+
+</body>
+</html>
