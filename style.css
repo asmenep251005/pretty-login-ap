@@ -10,7 +10,7 @@ body {
 .container {
     background-color: white;
     width: 85%;
-    max-width: 400px;
+    max-width: 420px;
     margin: 30px auto;
     padding: 25px;
     border-radius: 20px;
@@ -23,6 +23,10 @@ h1 {
 
 h2 {
     color: #d94f91;
+}
+
+h3 {
+    color: #e75480;
 }
 
 p {
@@ -53,7 +57,7 @@ button:hover {
     background-color: #d94f91;
 }
 
-.film {
+.sayur {
     background-color: #fff0f6;
     padding: 15px;
     margin: 15px 0;
@@ -61,17 +65,22 @@ button:hover {
     border: 1px solid #ffc1d9;
 }
 
-.film h3 {
-    color: #e75480;
-}
-
 #pesan {
     color: #d63384;
     font-weight: bold;
 }
 
-#daftarFavorit {
-    background-color: #ffe0ed;
+#keranjang {
+    background-color: #fff0f6;
     padding: 12px;
     border-radius: 10px;
+}
+
+#total {
+    color: #d63384;
+}
+
+#hasil {
+    color: #d63384;
+    font-weight: bold;
 }
