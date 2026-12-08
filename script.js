@@ -32,7 +32,7 @@ function login() {
         document.getElementById("welcome").innerHTML =
         "Selamat Datang, " + username + "!";
 
-        tampilkanFavorit();
+        tampilkanKeranjang();
     } else {
         document.getElementById("pesan").innerHTML =
         "Username atau password salah!";
@@ -48,24 +48,67 @@ function logout() {
     document.getElementById("password").value = "";
 }
 
-// Fungsi Menambahkan Film Favorit
-function favorit(namaFilm) {
-    let daftar = JSON.parse(localStorage.getItem("favorit")) || [];
+// Menyimpan Keranjang
+let keranjang = JSON.parse(localStorage.getItem("keranjang")) || [];
 
-    if (!daftar.includes(namaFilm)) {
-        daftar.push(namaFilm);
-        localStorage.setItem("favorit", JSON.stringify(daftar));
-        tampilkanFavorit();
+// Fungsi Membeli Sayuran
+function beli(nama, harga) {
+    let item = keranjang.find(sayur => sayur.nama === nama);
+
+    if (item) {
+        item.jumlah++;
     } else {
-        alert("Film sudah ada di daftar favorit!");
+        keranjang.push({
+            nama: nama,
+            harga: harga,
+            jumlah: 1
+        });
     }
+
+    localStorage.setItem("keranjang", JSON.stringify(keranjang));
+
+    tampilkanKeranjang();
 }
 
-// Fungsi Menampilkan Film Favorit
-function tampilkanFavorit() {
-    let daftar = JSON.parse(localStorage.getItem("favorit")) || [];
+// Fungsi Menampilkan Keranjang
+function tampilkanKeranjang() {
+    let daftar = "";
+    let total = 0;
 
-    document.getElementById("daftarFavorit").innerHTML =
-    daftar.length > 0 ? daftar.join(", ") :
-    "Belum ada film favorit.";
+    keranjang.forEach(function(item) {
+        daftar += item.nama + " x " + item.jumlah +
+        " = Rp" + (item.harga * item.jumlah).toLocaleString("id-ID") + "<br>";
+
+        total += item.harga * item.jumlah;
+    });
+
+    document.getElementById("keranjang").innerHTML =
+    daftar || "Keranjang masih kosong.";
+
+    document.getElementById("total").innerHTML =
+    "Total Belanja: Rp" + total.toLocaleString("id-ID");
+}
+
+// Fungsi Checkout
+function checkout() {
+    if (keranjang.length === 0) {
+        alert("Keranjang belanja masih kosong!");
+        return;
+    }
+
+    let total = 0;
+
+    keranjang.forEach(function(item) {
+        total += item.harga * item.jumlah;
+    });
+
+    document.getElementById("hasil").innerHTML =
+    "Pesanan berhasil dibuat! Total pembayaran: Rp" +
+    total.toLocaleString("id-ID");
+
+    keranjang = [];
+
+    localStorage.removeItem("keranjang");
+
+    tampilkanKeranjang();
 }
